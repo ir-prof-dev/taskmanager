@@ -1,13 +1,12 @@
-import {Button} from "@/components/ui/button.tsx";
 import "./index.css"
+import HomePage from "@/HomePage.tsx";
 
 function App() {
 
   return (
-    <>
-        <h1 className={'underline'}>App</h1>
-        <Button variant={'destructive'}>Click Me</Button>
-    </>
+    <div className="p-6 border border-red-700">
+        <HomePage/>
+    </div>
   )
 }
 
