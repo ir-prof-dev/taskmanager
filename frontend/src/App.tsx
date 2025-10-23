@@ -1,5 +1,5 @@
 import "./index.css"
-import HomePage from "@/HomePage.tsx";
+import HomePage from "@/homepage/HomePage.tsx";
 
 function App() {
 

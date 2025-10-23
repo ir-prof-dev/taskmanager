@@ -1,16 +1,21 @@
-import {render, screen} from "@testing-library/react";
-import HomePage from "@/HomePage.tsx";
+import {render, screen, within} from "@testing-library/react";
+import HomePage from "@/homepage/HomePage.tsx";
 import {expect, describe, it, beforeEach} from "vitest";
-import {userEvent} from '@testing-library/user-event';
+import userEvent from '@testing-library/user-event';
+import * as TaskClient from "@/homepage/TaskClient.ts";
+import type {TaskJson} from "@/homepage/TaskClient.ts";
 
 describe('Home Page', () => {
 
-    const renderPage = () => {
-        render(<HomePage/>);
-    }
+    const testTasks: TaskJson[] = [
+        {id: 1, name: "Task 1", description: "Task Des 1", status: "Complete"},
+        {id: 2, name: "Task 2", description: "Task Des 2", status: "Incomplete"},
+    ]
 
-    beforeEach(() => {
-        renderPage();
+    beforeEach(async () => {
+        vi.spyOn(TaskClient, "getAllTasks").mockResolvedValue(testTasks)
+        render(<HomePage />)
+        await screen.findByText(testTasks[0].name)
     })
 
     it('should show me the application title and table header ', () => {
@@ -42,4 +47,25 @@ describe('Home Page', () => {
         expect(screen.getByRole("button", {name: "Cancel"})).toBeVisible()
         expect(screen.getByRole("button", {name: "Submit"})).toBeVisible()
     })
+
+    it('should fetch all tasks and display them in the table', async () => {
+        expect(TaskClient.getAllTasks).toHaveBeenCalledTimes(1);
+
+        const table = screen.getByRole('table');
+        const rowgroups = within(table).getAllByRole('rowgroup');
+        const tbody = rowgroups[1];
+
+        const bodyRows = within(tbody).getAllByRole('row');
+        expect(bodyRows).toHaveLength(2);
+
+        const [r1, r2] = bodyRows;
+        expect(within(r1).getByText("Task 1")).toBeVisible();
+        expect(within(r1).getByText("Task Des 1")).toBeVisible();
+        expect(within(r1).getByText("Complete")).toBeVisible();
+
+        expect(within(r2).getByText("Task 2")).toBeVisible();
+        expect(within(r2).getByText("Task Des 2")).toBeVisible();
+        expect(within(r2).getByText("Incomplete")).toBeVisible();
+    });
+
 });

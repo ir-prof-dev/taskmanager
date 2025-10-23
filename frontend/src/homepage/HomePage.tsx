@@ -1,5 +1,5 @@
-import {TaskTable} from "@/TaskTable.tsx";
-import {TaskDialog} from "@/TaskDialog.tsx";
+import {TaskTable} from "@/homepage/TaskTable.tsx";
+import {TaskDialog} from "@/homepage/TaskDialog.tsx";
 
 const HomePage = () => {
     return (
