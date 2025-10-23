@@ -36,6 +36,13 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+test {
+    jvmArgs(
+            "-javaagent:${classpath.find { it.name.contains('mockito-core') }.absolutePath}",
+            "-Xshare:off"
+    )
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
 }
