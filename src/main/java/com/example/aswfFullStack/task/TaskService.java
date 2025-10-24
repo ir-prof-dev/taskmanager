@@ -21,4 +21,14 @@ public class TaskService {
                         .build())
                 .toList();
     }
+
+    public void createTask(TaskDTO taskDTO) {
+        taskRepository.save(
+                Task.builder()
+                        .name(taskDTO.name())
+                        .description(taskDTO.description())
+                        .status(taskDTO.status())
+                .build()
+        );
+    }
 }

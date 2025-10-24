@@ -2,9 +2,7 @@ package com.example.aswfFullStack.task;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.Mockito;
+import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
@@ -19,6 +17,9 @@ class TaskServiceTest {
 
     @Mock
     private TaskRepository taskRepository;
+
+    @Captor
+    ArgumentCaptor<Task> taskCaptor;
 
     @Test
     void getAllTasks() {
@@ -48,4 +49,19 @@ class TaskServiceTest {
         assertThat(actualTaskDTOList.getFirst()).isEqualTo(expectedTaskDTOList.getFirst());
         assertThat(actualTaskDTOList.getLast()).isEqualTo(expectedTaskDTOList.getLast());
     }
+
+    @Test
+    void createTask() {
+        taskService.createTask(TaskDTO.builder().id(1L).name("T1").description("T1 Des").status("Complete").build());
+
+        Mockito.verify(taskRepository).save(taskCaptor.capture());
+        Task capturedTask = taskCaptor.getValue();
+
+        assertThat(capturedTask.getName()).isEqualTo("T1");
+        assertThat(capturedTask.getDescription()).isEqualTo("T1 Des");
+        assertThat(capturedTask.getStatus()).isEqualTo("Complete");
+    }
+
+
+
 }
