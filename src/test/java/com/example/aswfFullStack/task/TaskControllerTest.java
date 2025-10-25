@@ -31,26 +31,26 @@ class TaskControllerTest {
     void getAllTasks() throws Exception {
         List<TaskDTO> expectedTasks = List.of(new TaskDTO(1L, "Task1", "Task1 description", "Complete"), new TaskDTO(2L, "Task2", "Task2 description", "Incomplete"));
         when(taskService.getAllTasks()).thenReturn(expectedTasks);
-        mockMvc.perform(get("/api/task").contentType(MediaType.APPLICATION_JSON)).andExpect(status().isOk()).andExpect(content().json(objectMapper.writeValueAsString(expectedTasks)));
+        mockMvc.perform(get("/api/tasks").contentType(MediaType.APPLICATION_JSON)).andExpect(status().isOk()).andExpect(content().json(objectMapper.writeValueAsString(expectedTasks)));
     }
 
     @Test
     void createTask() throws Exception {
         TaskDTO taskDTO = TaskDTO.builder().id(1L).name("T1").description("T1 Des").status("Complete").build();
-        mockMvc.perform(post("/api/task").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(taskDTO))).andExpect(status().isCreated());
+        mockMvc.perform(post("/api/tasks").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(taskDTO))).andExpect(status().isCreated());
         verify(taskService).createTask(any());
     }
 
     @Test
     void updateTask() throws Exception {
         TaskDTO mockTaskDTO = TaskDTO.builder().id(1L).name("T1").description("T1 Des").status("Complete").build();
-        mockMvc.perform(post("/api/task/1").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(mockTaskDTO))).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(post("/api/tasks/1").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(mockTaskDTO))).andExpect(status().is2xxSuccessful());
         verify(taskService).updateTask(mockTaskDTO);
     }
 
     @Test
     void deleteTask() throws Exception {
-        mockMvc.perform(delete("/api/task/1")).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(delete("/api/tasks/1")).andExpect(status().is2xxSuccessful());
         verify(taskService).deleteTask(1L);
     }
 }

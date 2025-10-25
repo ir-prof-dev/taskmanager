@@ -32,7 +32,6 @@ public class TaskService {
         );
     }
 
-
     public void updateTask(TaskDTO taskDTO) {
 
         Task updatedTask = taskRepository.findById(taskDTO.id()).orElseThrow();
