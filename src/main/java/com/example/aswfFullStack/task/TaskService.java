@@ -28,7 +28,23 @@ public class TaskService {
                         .name(taskDTO.name())
                         .description(taskDTO.description())
                         .status(taskDTO.status())
-                .build()
+                        .build()
         );
+    }
+
+
+    public void updateTask(TaskDTO taskDTO) {
+
+        Task updatedTask = taskRepository.findById(taskDTO.id()).orElseThrow();
+
+        updatedTask.setName(taskDTO.name());
+        updatedTask.setDescription(taskDTO.description());
+        updatedTask.setStatus(taskDTO.status());
+
+        taskRepository.save(updatedTask);
+    }
+
+    public void deleteTask(Long id) {
+        taskRepository.deleteById(id);
     }
 }

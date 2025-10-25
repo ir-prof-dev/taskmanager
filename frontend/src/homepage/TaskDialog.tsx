@@ -10,8 +10,27 @@ import {
 } from "@/components/ui/dialog.tsx"
 import {Input} from "@/components/ui/input.tsx"
 import {Label} from "@/components/ui/label.tsx"
+import {type ChangeEvent, useState} from "react";
+import type {TaskJson} from "@/homepage/TaskClient.ts";
 
 export function TaskDialog() {
+    
+    const [task, setTask] = useState<TaskJson>({
+        id: 0, 
+        name: "",
+        description: "",
+        status: "",
+    })
+
+    const handleInputChange = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        const name = event.target.name
+        const value = event.target.value;
+        setTask((prev) => ({
+            ...prev,
+            [name]: name === "id" ? Number(value) : value,
+        }))
+    }
+    
     return (
         <Dialog>
             <form>
@@ -43,7 +62,6 @@ export function TaskDialog() {
                                 <option value="incomplete">Incomplete</option>
                             </select>
                         </div>
-
                     </div>
                     <DialogFooter>
                         <DialogClose asChild>

@@ -6,6 +6,7 @@ import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -62,6 +63,43 @@ class TaskServiceTest {
         assertThat(capturedTask.getStatus()).isEqualTo("Complete");
     }
 
+    @Test
+    void updateTask() {
+        Long taskId = 1L;
+
+        TaskDTO expectedTaskDTO = TaskDTO.builder()
+                .id(taskId)
+                .name("T1")
+                .description("T1 Des")
+                .status("Incomplete")
+                .build();
+
+        Task existingTask = Task.builder()
+                .id(taskId)
+                .name("T1")
+                .description("T1 Des")
+                .status("Complete")
+                .build();
+
+        Mockito.when(taskRepository.findById(taskId)).thenReturn(Optional.of(existingTask));
+
+        taskService.updateTask(expectedTaskDTO);
+
+        Mockito.verify(taskRepository).save(taskCaptor.capture());
+        Task savedTask = taskCaptor.getValue();
+
+        assertThat(savedTask.getId()).isEqualTo(expectedTaskDTO.id());
+        assertThat(savedTask.getName()).isEqualTo(expectedTaskDTO.name());
+        assertThat(savedTask.getDescription()).isEqualTo(expectedTaskDTO.description());
+        assertThat(savedTask.getStatus()).isEqualTo(expectedTaskDTO.status());
+    }
+
+    @Test
+    void deleteTask() {
+        Mockito.doNothing().when(taskRepository).deleteById(1L);
+        taskService.deleteTask(1L);
+        Mockito.verify(taskRepository).deleteById(1L);
+    }
 
 
 }

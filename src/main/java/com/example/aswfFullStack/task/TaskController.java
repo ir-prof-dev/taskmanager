@@ -11,7 +11,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/task")
 public class TaskController {
-
     private final TaskService taskService;
 
     @GetMapping
@@ -25,5 +24,13 @@ public class TaskController {
         taskService.createTask(taskDTO);
     }
 
+    @PostMapping("/{id}")
+    public void updateTask(@RequestBody TaskDTO taskDTO) {
+        taskService.updateTask(taskDTO);
+    }
 
+    @DeleteMapping("/{id}")
+    public void deleteTask(@PathVariable Long id) {
+        taskService.deleteTask(id);
+    }
 }
